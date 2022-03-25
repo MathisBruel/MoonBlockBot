@@ -1,0 +1,19 @@
+{
+  "name": "moonblockbot",
+  "version": "1.0.0",
+  "description": "Bot of MoonBlock",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Mathis_Bruel",
+  "license": "ISC",
+  "dependencies": {
+    "ascii-table": "^0.0.9",
+    "axios": "^0.26.1",
+    "discord-banner": "^1.6.7",
+    "discord.js": "^13.6.0",
+    "discord.js-banner": "^1.0.2",
+    "fs": "^0.0.1-security"
+  }
+}
