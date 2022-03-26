@@ -5,7 +5,7 @@ const wait = require("timers/promises").setTimeout;
 module.exports = {
     name: "clear",
     description: "Suprimer des messages",
-    syntaxe: "'clear <nb message>",
+    syntaxe: "+clear <nb message>",
 
     async execute (message, args, client){
 
