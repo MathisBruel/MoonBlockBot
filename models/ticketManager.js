@@ -13,14 +13,14 @@ module.exports = {
 
     async create(interaction, client) {
         let user = interaction.user
-
+        if (ticketjson.Tickets.some(ticket => ticket.name == user.username)) {
+            user.send("Vous avez déjà un ticket de crée.")
+            return;
+        }
         if (interaction.customId == "Support") {
 
             //Création du ticket de support
-            if (ticketjson.Tickets.some(ticket => ticket.name == user.username)) {
-                user.send("Vous avez déjà un ticket de crée.")
-                return;
-            }
+           
 
             permsList = []
             permsList.push({
@@ -64,12 +64,12 @@ module.exports = {
                         .setEmoji("🔒")
                 )
                 TicketLogs("Ticket-" + user.username + user.discriminator, "Nouveau ticket", "Support", ticketjson.nombreTickets + 1, user, "#10a037", client)
-                chan.send("<@&797531724727976008> ,  <@" + user + ">")
+                chan.send("<@&"+config.staffIdRole+"> ,  <@" + user + ">")
                 chan.send({
                     embeds: [new Discord.MessageEmbed()
                         .setColor("#a4b95b")
                         .setTitle("Ticket de support de " + user.username)
-                        .setDescription("Bonjour et bienvenue, un membre du staff va bientôt vous répondre...\nSi votre demande est pour un partenariat, merci de décrire votre partariat en spécifient combien de membre avez-vous et de quoi parle votre serveur **sans envoyez votre pub**.\nSi cela est pour une autre demande, merci de la décrire.")
+                        .setDescription("Bonjour et bienvenue, un membre du staff va bientôt vous répondre...\nMerci de décrire votre demande en spécifient la raison (Report, Question...).")
                         .setThumbnail(user.displayAvatarURL({ format: `png`, dynamic: `true` }))
                         .setTimestamp()
                     ], components: [row]
@@ -97,10 +97,7 @@ module.exports = {
         if (interaction.customId == "Administration") {
 
             //Création du ticket d'administration
-            if (ticketjson.Tickets.some(ticket => ticket.name == user.username)) {
-                user.send("Vous avez déjà un ticket de crée.")
-                return;
-            }
+            
 
             permsList = []
             permsList.push({
@@ -145,12 +142,12 @@ module.exports = {
                         .setStyle("DANGER")
                         .setEmoji("🔒")
                 )
-                chan.send("<@&797531724727976008> ,  <@" + user + ">")
+                chan.send("<@&"+config.staffIdRole+"> ,  <@" + user + ">")
                 chan.send({
                     embeds: [new Discord.MessageEmbed()
                         .setColor("#a4b95b")
                         .setTitle("Ticket d'administration de " + user.username)
-                        .setDescription("Bonjour et bienvenue, un membre un haut staff va bientôt vous répondre...\nSi votre ticket a pour sujet une candidature, merci de respecter le schémas dans <#801877480864088065>.\nSi votre ticket a un autre sujet, merci de le décrire.")
+                        .setDescription("Bonjour et bienvenue, un membre un haut staff va bientôt vous répondre...\nMerci de décrire votre demande.")
                         .setThumbnail(user.displayAvatarURL({ format: `png`, dynamic: `true` }))
                         .setTimestamp()
                     ], components: [row]
@@ -178,10 +175,6 @@ module.exports = {
         if (interaction.customId == "Recrutement") {
 
             //Création du ticket de recrutement
-            if (ticketjson.Tickets.some(ticket => ticket.name == user.username)) {
-                user.send("Vous avez déjà un ticket de crée.")
-                return;
-            }
 
             permsList = []
             permsList.push({
@@ -226,7 +219,7 @@ module.exports = {
                         .setStyle("DANGER")
                         .setEmoji("🔒")
                 )
-                chan.send("<@&797531724727976008> ,  <@" + user + ">")
+                chan.send("<@&"+config.staffIdRole+"> ,  <@" + user + ">")
                 chan.send({
                     embeds: [new Discord.MessageEmbed()
                         .setColor("#a4b95b")
@@ -301,6 +294,7 @@ module.exports = {
                 });
 
             })
+            interaction.deferUpdate()
     },
 
 
@@ -372,6 +366,7 @@ module.exports = {
             fs.writeFileSync('files/ticket.json', data, (err) => {
                 if (err) throw err;
             });
+            interaction.deferUpdate()
         })
     },
 
@@ -472,6 +467,7 @@ module.exports = {
             TicketLogs(interaction.message.channel.name, "Ticket enregistré", ticketjson.Tickets[id].category, ticketjson.Tickets[id].id, user, "#20a7f4", client)
 
             interaction.message.channel.send("Ticket enregistrer dans <#" + config.ChanLogsTicket + ">")
+            interaction.deferUpdate()
         }
     },
 

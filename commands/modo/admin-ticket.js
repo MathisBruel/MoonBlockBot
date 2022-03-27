@@ -31,7 +31,7 @@ module.exports = {
         message.channel.send({
             embeds: [new Discord.MessageEmbed()
                 .setColor("#a4b95b")
-                .setDescription("**Les ticket sont un moyen pour nous de pouvoir avoir nous entretenir le @--------|𝚂𝚝𝚊𝚏𝚏|-------- et les joueur tout cela sans encombré les MP de notre staff.\nC'est un moyen aussi de pouvoir très rapidement contacter le staff en cas de problème.**")
+                .setDescription("**Les ticket sont un moyen pour nous de pouvoir avoir nous entretenir le <@&954477787673157632> et les joueur tout cela sans encombré les MP de notre staff.\nC'est un moyen aussi de pouvoir très rapidement contacter le staff en cas de problème.**")
                 .addField("↬ Support: 👮", `Vous pouvez nous soumettre une question,
                 Nous informer de quelque chose qui n'a pas à avoir lieu,
                 Nous report une personne sur le discord/en jeux:
@@ -39,7 +39,8 @@ module.exports = {
                 .addField("↬ Recrutement: 📖", `Vous pouvez nous faire part de votre demande de recrutement par ticket,
                 En respectent les consignes dans <#954486876146913331> `)
                 .addField("↬ Administration: 👑",
-                    `Vous pouvez nous contactez par ticket pour parler avec notre @--------|𝙷𝚊𝚞𝚝 𝚂𝚝𝚊𝚏𝚏|--------,
+                    `Vous pouvez nous contactez par ticket pour parler avec notre <@&954477787673157632>,
+                    Pour faire une demande de partenariat
                     Pour discuter de choses important.`)
                 .setTimestamp()
                 .setFooter("Cordialement, l'équipe du Staff")
