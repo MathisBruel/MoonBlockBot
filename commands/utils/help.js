@@ -49,7 +49,7 @@ module.exports = {
         if (cmd.name == args.split(" ")[0]) {
 
           let embed = new Discord.MessageEmbed()
-            .setTitle("Help '" + cmd.name)
+            .setTitle("Help +" + cmd.name)
             .addField("Description: ", cmd.description, true)
             .addField("Syntaxe: ", "`" + cmd.command + "`", true)
             .addField("Catégory: ", "🖋️ Utils 🖋️", true)
@@ -68,7 +68,7 @@ module.exports = {
         if (cmd.name == args.split(" ")[0]) {
 
           let embed = new Discord.MessageEmbed()
-            .setTitle("Help '" + cmd.name)
+            .setTitle("Help +" + cmd.name)
             .addField("Description: ", cmd.description, true)
             .addField("Syntaxe: ", "`" + cmd.command + "`", true)
             .addField("Catégory: ", "👮 Modération 👮", true)

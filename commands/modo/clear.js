@@ -26,9 +26,5 @@ module.exports = {
         })
         // 5 secondes ) 
     }
-
-
-
-
     
 }

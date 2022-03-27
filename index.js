@@ -1,11 +1,15 @@
 const Discord = require('discord.js')
 config = require('./config.json')
-const client = new Discord.Client({ partials: ["MESSAGE", "CHANNEL", "REACTION", "USER", "GUILD_MEMBER"], fetchAllMembers: true, intents: [Discord.Intents.FLAGS.GUILDS, Discord.Intents.FLAGS.GUILD_MESSAGES, Discord.Intents.FLAGS.GUILD_MEMBERS] })
+const client = new Discord.Client({ partials: ["MESSAGE", "CHANNEL", "REACTION", "USER", "GUILD_MEMBER"], fetchAllMembers: true, intents: [Discord.Intents.FLAGS.GUILDS, Discord.Intents.FLAGS.GUILD_MESSAGES, Discord.Intents.FLAGS.GUILD_MEMBERS, Discord.Intents.FLAGS.GUILD_INTEGRATIONS] })
 const ascii = require("ascii-table");
 let table = new ascii("╭⊱ Commandes ⊱╮");
 table.setHeading("Fichiers", "Catégorie", "Status");
 const fs = require('fs')
 const badWordsList = require("./files/badWords.json")
+
+const helpManager = require("./models/helpManager.js")
+const ticketManager = require("./models/ticketManager.js");
+const ticketjson = require("./files/ticket.json");
 
 client.on(`ready`, bot => {
     console.log("Bot ready")
@@ -51,45 +55,25 @@ client.on('messageCreate', async message => {
 
 client.on("interactionCreate", async (interaction) => {
     if (interaction.customId == "HelpSelect") {
-        if (interaction.values == '1') {
-            let embed = new Discord.MessageEmbed()
-                .setTitle("----Help----")
-                .setColor("F8AA2A")
-                .setDescription("Voici les information de la commande Help: \n\n`+help <Commande>`\n\n  ◉ 1/3 | Informations\n  ◉ 2/3 | Commandes utilisteurs\n  ◉ 3/3 | Commandes modérateur")
-                .setTimestamp()
-                .setFooter(`1/3`)
-            interaction.update({ embeds: [embed] })
-        }
-        if (interaction.values == '2') {
-            let helpUtilEmbed = new Discord.MessageEmbed()
-                .setTitle("----Commandes utilisateur----")
-                .setColor("#F8AA2A")
-                .setTimestamp()
-                .setFooter(`2/3`);
-            client.commandsUtils.forEach((cmd) => {
-                helpUtilEmbed.addField(
-                    `**${config.prefix}${cmd.name} ${cmd.alias ? `(${cmd.alias})` : ""}**`,
-                    `${cmd.description}`,
-                    true
-                );
-            });
-            interaction.update({ embeds: [helpUtilEmbed] })
-        }
-        if (interaction.values == '3') {
-            let helpModoEmbed = new Discord.MessageEmbed()
-                .setTitle("----Commandes modérateur----")
-                .setColor("#F8AA2A")
-                .setTimestamp()
-                .setFooter(`3/3`);
-            client.commandsModo.forEach((cmd) => {
-                helpModoEmbed.addField(
-                    `**${config.prefix}${cmd.name} ${cmd.alias ? `(${cmd.alias})` : ""}**`,
-                    `${cmd.description}`,
-                    true
-                );
-            });
-            interaction.update({ embeds: [helpModoEmbed] })
-        }
+        helpManager.interaction(interaction, client)
+    }
+    if(interaction.message.id == ticketjson.msgDefault){
+        ticketManager.create(interaction, client)
+    }
+    if(interaction.message.channel.parent.id == config.catTicket && interaction.customId == "Close"){
+        ticketManager.confClose(interaction)
+    }
+    if(interaction.message.channel.parent.id == config.catTicket && interaction.customId == "Cancel"){
+        interaction.message.delete()
+    }
+    if(interaction.message.channel.parent.id == config.catTicket && interaction.customId == "Confirm"){
+        ticketManager.close(interaction, client)
+    }
+    if(interaction.message.channel.parent.id == config.catTicket && interaction.customId == "Save"){
+        ticketManager.save(interaction, client)
+    }
+    if(interaction.message.channel.parent.id == config.catTicket && interaction.customId == "Delete"){
+        ticketManager.delete(interaction, client)
     }
 })
 

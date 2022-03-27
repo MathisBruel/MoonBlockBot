@@ -1,5 +1,4 @@
 const Discord = require('discord.js')
-const wait = require("timers/promises").setTimeout;
 const warnManager = require('../../models/warnManager.js')
 
 module.exports = {
