@@ -12,10 +12,13 @@
     "ascii-table": "^0.0.9",
     "axios": "^0.26.1",
     "discord-banner": "^1.6.7",
+    "discord-giveaways": "^4.5.0",
     "discord.js": "^13.6.0",
     "discord.js-banner": "^1.0.2",
+    "discord.js-captcha": "^2.4.1",
     "fs": "^0.0.1-security",
     "jsdom": "^19.0.0",
-    "moment": "^2.29.1"
+    "moment": "^2.29.1",
+    "ms": "^2.1.3"
   }
 }

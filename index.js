@@ -1,22 +1,57 @@
 const Discord = require('discord.js')
-config = require('./config.json')
-const client = new Discord.Client({ partials: ["MESSAGE", "CHANNEL", "REACTION", "USER", "GUILD_MEMBER"], fetchAllMembers: true, intents: [Discord.Intents.FLAGS.GUILDS, Discord.Intents.FLAGS.GUILD_MESSAGES, Discord.Intents.FLAGS.GUILD_MEMBERS, Discord.Intents.FLAGS.GUILD_INTEGRATIONS] })
+let config = require('./config.json')
+const client = new Discord.Client({ partials: ["MESSAGE", "CHANNEL", "REACTION", "USER", "GUILD_MEMBER"], fetchAllMembers: true, intents: [Discord.Intents.FLAGS.GUILDS, Discord.Intents.FLAGS.GUILD_MESSAGES, Discord.Intents.FLAGS.GUILD_MEMBERS, Discord.Intents.FLAGS.GUILD_INTEGRATIONS, Discord.Intents.FLAGS.GUILD_MESSAGE_REACTIONS] })
 const ascii = require("ascii-table");
 let table = new ascii("╭⊱ Commandes ⊱╮");
 table.setHeading("Fichiers", "Catégorie", "Status");
 const fs = require('fs')
+const { GiveawaysManager } = require('discord-giveaways');
+const { Captcha } = require("discord.js-captcha");
 
 const badWordsList = require("./files/badWords.json")
 const helpManager = require("./models/helpManager.js")
 const ticketManager = require("./models/ticketManager.js");
 const ticketjson = require("./files/ticket.json");
 const autorole = require("./files/autorole.json")
-const autoroleManager = require("./models/autoroleManager.js")
+const autoroleManager = require("./models/autoroleManager.js");
 
 client.on(`ready`, bot => {
     console.log("Bot ready")
 })
 
+const captcha = new Captcha(client, {
+    guildID: "953651101037637693",
+    roleID: "954478914967838793",
+    channelID: "958028703722532864", //optional
+    sendToTextChannel: true, //optional, defaults to false
+    kickOnFailure: true, //optional, defaults to true. whether you want the bot to kick the user if the captcha is failed
+    caseSensitive: false, //optional, defaults to true. whether you want the captcha responses to be case-sensitive
+    attempts: 3, //optional, defaults to 1. number of attempts before captcha is considered to be failed
+    timeout: 30000, //optional, defaults to 60000. time the user has to solve the captcha on each attempt in milliseconds
+    showAttemptCount: true, //optional, defaults to true. whether to show the number of attempts left in embed footer
+    customPromptEmbed: new Discord.MessageEmbed().setTitle("Prompt"), //customise the embed that will be sent to the user when the captcha is requested
+    customSuccessEmbed: new Discord.MessageEmbed().setTitle("Success"), //customise the embed that will be sent to the user when the captcha is solved
+    customFailureEmbed: new Discord.MessageEmbed().setTitle("Fail"), //customise the embed that will be sent to the user when they fail to solve the captcha
+});
+
+
+client.giveawaysManager = new GiveawaysManager(client, {
+    storage: "./database.json",
+    updateCountdownEvery: 3000,
+    default: {
+      botsCanWin: false,
+      embedColor: "#cb11c3",
+      reaction: "🎉"
+    }
+  });
+
+
+
+captcha.on("success", data => {
+    for(let i = 0; i < config.JoinRoles.length; i++) {
+        data.member.roles.add(config.JoinRoles[i])
+    }
+})
 
 client.on('messageCreate', async message => {
 
@@ -100,6 +135,9 @@ client.on("interactionCreate", async (interaction) => {
 
 
 client.on("guildMemberAdd", member => {
+
+    captcha.present(member);
+
     try {
         chan = member.guild.channels.cache.get(config.channelsId.welcome)
         const attachment = new Discord.MessageAttachment("./images/welcomeBackground.gif", "background.gif")

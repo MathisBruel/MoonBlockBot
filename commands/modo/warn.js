@@ -16,6 +16,7 @@ module.exports = {
         user = message.guild.members.cache.get(id).user
         reason = msg = args.splice(1).join(" ")
         warnManager.warn(message, user, reason, message.author)
+        message.delete();
     }
 
 

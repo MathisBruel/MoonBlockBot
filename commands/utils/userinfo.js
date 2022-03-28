@@ -15,7 +15,6 @@ module.exports = {
             nmRoles = 0
             let roleslist = []
             for (let i = 0; i < roles.length; i++) {
-                console.log(message.guild.roles.cache.get(roles[i]))
                 roleslist.push(message.guild.roles.cache.get(roles[i]).name)
                 nmRoles++
             }
@@ -44,7 +43,6 @@ module.exports = {
             nmRoles = 0
             let roleslist = []
             for (let i = 0; i < roles.length; i++) {
-                console.log(message.guild.roles.cache.get(roles[i]))
                 roleslist.push(message.guild.roles.cache.get(roles[i]).name)
                 nmRoles++
             }

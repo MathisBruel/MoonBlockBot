@@ -51,6 +51,6 @@ module.exports = {
               if (err) throw err;
             });
         })
-
+        message.delete();
     }
 }
