@@ -5,11 +5,13 @@ const ascii = require("ascii-table");
 let table = new ascii("╭⊱ Commandes ⊱╮");
 table.setHeading("Fichiers", "Catégorie", "Status");
 const fs = require('fs')
-const badWordsList = require("./files/badWords.json")
 
+const badWordsList = require("./files/badWords.json")
 const helpManager = require("./models/helpManager.js")
 const ticketManager = require("./models/ticketManager.js");
 const ticketjson = require("./files/ticket.json");
+const autorole = require("./files/autorole.json")
+const autoroleManager = require("./models/autoroleManager.js")
 
 client.on(`ready`, bot => {
     console.log("Bot ready")
@@ -19,13 +21,15 @@ client.on(`ready`, bot => {
 client.on('messageCreate', async message => {
 
     //bad Words
-    if(badWordsList.badWords.some(word => message.content.toLowerCase().includes(word))){
-        message.channel.send({embeds:[new Discord.MessageEmbed()
-            .setTitle("Warn-auto")
-            .setDescription("‼️ ATTENTION ‼️\n Vous n'avez pas l'autorisation d'utiliser ce vocabulaire.\n**Un warn vous a été atribué automatquement.**")
-            .setTimestamp()
-            .setColor("DARK_RED")
-        ]})
+    if (badWordsList.badWords.some(word => message.content.toLowerCase().includes(word))) {
+        message.channel.send({
+            embeds: [new Discord.MessageEmbed()
+                .setTitle("Warn-auto")
+                .setDescription("‼️ ATTENTION ‼️\n Vous n'avez pas l'autorisation d'utiliser ce vocabulaire.\n**Un warn vous a été atribué automatquement.**")
+                .setTimestamp()
+                .setColor("DARK_RED")
+            ]
+        })
         message.delete()
     }
 
@@ -54,26 +58,43 @@ client.on('messageCreate', async message => {
 
 
 client.on("interactionCreate", async (interaction) => {
+
+    //          Help Command
+
     if (interaction.customId == "HelpSelect") {
         helpManager.interaction(interaction, client)
     }
-    if(interaction.message.id == ticketjson.msgDefault){
+
+    //          Help Command
+    //--------------------------------------
+    //          tickets
+
+    if (interaction.message.id == ticketjson.msgDefault) {
         ticketManager.create(interaction, client)
     }
-    if(interaction.message.channel.parent.id == config.catTicket && interaction.customId == "Close"){
+    if (interaction.message.channel.parent.id == config.catTicket && interaction.customId == "Close") {
         ticketManager.confClose(interaction)
     }
-    if(interaction.message.channel.parent.id == config.catTicket && interaction.customId == "Cancel"){
+    if (interaction.message.channel.parent.id == config.catTicket && interaction.customId == "Cancel") {
         interaction.message.delete()
     }
-    if(interaction.message.channel.parent.id == config.catTicket && interaction.customId == "Confirm"){
+    if (interaction.message.channel.parent.id == config.catTicket && interaction.customId == "Confirm") {
         ticketManager.close(interaction, client)
     }
-    if(interaction.message.channel.parent.id == config.catTicket && interaction.customId == "Save"){
+    if (interaction.message.channel.parent.id == config.catTicket && interaction.customId == "Save") {
         ticketManager.save(interaction, client)
     }
-    if(interaction.message.channel.parent.id == config.catTicket && interaction.customId == "Delete"){
+    if (interaction.message.channel.parent.id == config.catTicket && interaction.customId == "Delete") {
         ticketManager.delete(interaction, client)
+    }
+
+
+    //          tickets
+    //--------------------------------------
+    //          Auto Roles
+
+    if(interaction.message.id == autorole.msg){
+        autoroleManager.onInteract(interaction)
     }
 })
 
