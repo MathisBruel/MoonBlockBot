@@ -41,6 +41,24 @@ module.exports = {
                 interaction.reply({ content: "On vous a ajouter le rôle <@&"+config.autoRole['Lives/Spoils']+">", ephemeral: true })
             }
         }
+        if(interaction.customId == "Partenariat"){
+            if(user.roles.cache.some(role => role.id == config.autoRole.Partenariat)){
+                user.roles.remove(config.autoRole.Partenariat)
+                interaction.reply({ content: "On vous a enlever le rôle <@&"+config.autoRole.Partenariat+">", ephemeral: true })
+            }else{
+                user.roles.add(config.autoRole.Partenariat)
+                interaction.reply({ content: "On vous a ajouter le rôle <@&"+config.autoRole.Partenariat+">", ephemeral: true })
+            }
+        }
+        if(interaction.customId == "Vote"){
+            if(user.roles.cache.some(role => role.id == config.autoRole.Vote)){
+                user.roles.remove(config.autoRole.Vote)
+                interaction.reply({ content: "On vous a enlever le rôle <@&"+config.autoRole.Vote+">", ephemeral: true })
+            }else{
+                user.roles.add(config.autoRole.Vote)
+                interaction.reply({ content: "On vous a ajouter le rôle <@&"+config.autoRole.Vote+">", ephemeral: true })
+            }
+        }
     }
 
 

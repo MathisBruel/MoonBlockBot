@@ -14,9 +14,11 @@ const ticketManager = require("./models/ticketManager.js");
 const ticketjson = require("./files/ticket.json");
 const autorole = require("./files/autorole.json")
 const autoroleManager = require("./models/autoroleManager.js");
+const muteManager = require("./models/muteManager.js")
 
 client.on(`ready`, bot => {
     console.log("Bot ready")
+    muteManager.init(bot)
 })
 
 const captcha = new Captcha(client, {

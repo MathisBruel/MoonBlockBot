@@ -31,7 +31,18 @@ module.exports = {
             .setStyle("PRIMARY")
             .setEmoji("🌙"), 
         )
-
+        const row2 = new Discord.MessageActionRow().addComponents(
+            new Discord.MessageButton()
+            .setCustomId("Partenariat")
+            .setLabel("Partenariat")
+            .setStyle("PRIMARY")
+            .setEmoji("🤝"), 
+            new Discord.MessageButton()
+            .setCustomId("Vote")
+            .setLabel("Vote")
+            .setStyle("PRIMARY")
+            .setEmoji("🗳️"), 
+        )
         message.channel.send({embeds: [new Discord.MessageEmbed()
 
             .setTitle("Auto Rôle de MoonBlock")
@@ -39,11 +50,13 @@ module.exports = {
         📣・@(📌)𝙽𝚘𝚝𝚒𝚏𝚜 𝙰𝚗𝚗𝚘𝚗𝚌𝚎𝚜
         🎉・@(📌)𝙽𝚘𝚝𝚒𝚏𝚜 𝙴𝚟𝚎𝚗𝚝𝚜
         🎁・@(📌)𝙽𝚘𝚝𝚒𝚏𝚜 𝙶𝚒𝚟𝚎𝚊𝚠𝚊𝚢
-        🌙・@(📌)𝙽𝚘𝚝𝚒𝚏𝚜 𝙻𝚒𝚟𝚎𝚜/𝚂𝚙𝚘𝚒𝚕𝚜`)
+        🌙・@(📌)𝙽𝚘𝚝𝚒𝚏𝚜 𝙻𝚒𝚟𝚎𝚜/𝚂𝚙𝚘𝚒𝚕𝚜
+        🤝・@(📌)𝙽𝚘𝚝𝚒𝚏𝚜 𝙿𝚊𝚛𝚝𝚎𝚗𝚊𝚛𝚒𝚊𝚝  
+        🗳️・@(📌)𝙽𝚘𝚝𝚒𝚏𝚜 𝚅𝚘𝚝𝚎`)
             .setColor("DARK_BLUE")
             .setFooter("Staff de MoonBlock")
 
-        ], components: [row]}).then(msg => {
+        ], components: [row, row2]}).then(msg => {
             
             autorole.msg = msg.id
             let data = JSON.stringify(autorole);
