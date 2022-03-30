@@ -10,8 +10,8 @@ module.exports = {
 
     async init(guild) {
         mutejson.tempmutes.forEach(data => {
-            if(data.unmuteDate <= new Date().getMilliseconds()){
-                this.unmute(null, data.id, null, guild)
+            if (data.unmuteDate <= new Date().getMilliseconds()) {
+                this.unmute2(data.id, guild)
                 return
             }
             this.tempUnBan(data.unmuteDate, data.id, guild)
@@ -86,12 +86,20 @@ module.exports = {
     async tempmute(chan, member, reason, modo, time) {
 
 
+        var now = new Date();
+        var annee = now.getFullYear();
+        var mois = now.getMonth() + 1;
+        var jour = now.getDate();
+        var heure = now.getHours();
+        var minute = now.getMinutes();
+        membername = member.name
+        unmuteDate = new Date().setMilliseconds(now.getMilliseconds() + time)
 
         if (mutejson.mutes.some(mute => mute.id == member.id)) {
             chan.send({
                 embeds: [new Discord.MessageEmbed()
                     .setTitle("Mute")
-                    .setDescription(`${member.user.username} à déjà été reduit au silance le ${mutejson.mutes.find(mute => mute.id == member.id).date} \nPar ${mutejson.mutes.find(mute => mute.id == member.id).modo}\nPour raison: ${mutejson.mutes.find(mute => mute.id == member.id).reason}`)
+                    .setDescription(`${member.user.username} à déjà été reduit au silance le ${mutejson.mutes.find(mute => mute.id == member.id).date} \nPar ${mutejson.mutes.find(mute => mute.id == member.id).modo}\nPour raison: ${mutejson.mutes.find(mute => mute.id == member.id).reason}\nJusqu'au: ${unmuteDate}`)
                     .setTimestamp()
                     .setFooter("Staff de MoonBlock")
                     .setColor("#893b49")
@@ -123,14 +131,6 @@ module.exports = {
         member.roles.add(config.muteRole)
         id = member.user.id
         modousername = modo.username
-        var now = new Date();
-        var annee = now.getFullYear();
-        var mois = now.getMonth() + 1;
-        var jour = now.getDate();
-        var heure = now.getHours();
-        var minute = now.getMinutes();
-        membername = member.name
-        unmuteDate = new Date().setMilliseconds(now.getMilliseconds() + time)
         console.log("time: " + time)
         console.log("+:" + now.getMilliseconds() + time)
         console.log("unmutedate:" + unmuteDate)
@@ -215,18 +215,51 @@ module.exports = {
         }
         return false
     },
+    async unmute2(member, guild) {
+        for (let i = 0; i < mutejson.tempmutes.length; i++) {
+            if (mutejson.tempmutes[i].id == member.id) {
+                try { guild.members.cache.get(member).roles.remove(config.muteRole) } catch { }
+                try {
+                    guild.members.cache.get(member).send({
+                        embeds: [new Discord.MessageEmbed()
+                            .setTitle("Mute")
+                            .setDescription(`vous avez été de-mute automatiquement après votre tempmute sur MoonBlock`)
+                            .setTimestamp()
+                            .setFooter("Staff de MoonBlock")
+                        ]
+                    })
+                } catch { }
+                mutejson.tempmutes.splice(i, 1)
+                let data = JSON.stringify(mutejson);
+                fs.writeFileSync('files/mute.json', data, (err) => {
+                    if (err) throw err;
+                });
+                return true
+            }
+        }
+        return false
+    },
 
     async tempUnBan(date, member, guild) {
         schedule.scheduleJob(date, function () {
-
             for (let i = 0; i < mutejson.tempmutes.length; i++) {
                 if (mutejson.tempmutes[i].id == member) {
+                    try { guild.members.cache.get(member).roles.remove(config.muteRole) } catch { }
+                    try {
+                        guild.members.cache.get(member).send({
+                            embeds: [new Discord.MessageEmbed()
+                                .setTitle("Mute")
+                                .setDescription(`vous avez été de-mute automatiquement après votre tempmute sur MoonBlock`)
+                                .setTimestamp()
+                                .setFooter("Staff de MoonBlock")
+                            ]
+                        })
+                    } catch { }
                     mutejson.tempmutes.splice(i, 1)
                     let data = JSON.stringify(mutejson);
                     fs.writeFileSync('files/mute.json', data, (err) => {
                         if (err) throw err;
                     });
-                    try { guild.members.cache.get(member).roles.remove(config.muteRole) } catch { }
                 }
             }
         });
