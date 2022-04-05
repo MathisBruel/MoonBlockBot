@@ -15,6 +15,7 @@ const ticketjson = require("./files/ticket.json");
 const autorole = require("./files/autorole.json")
 const autoroleManager = require("./models/autoroleManager.js");
 const muteManager = require("./models/muteManager.js")
+const dropjson = require("./files/drop.json")
 
 client.on(`ready`, bot => {
     console.log("Bot ready")
@@ -135,6 +136,14 @@ client.on("interactionCreate", async (interaction) => {
     }
 })
 
+
+client.on("messageReactionAdd", (reaction, member)=> {
+    if(dropjson.drops.find(drop => drop.idMessage == reaction.message.id)){
+        reaction.message.channel.send({embeds: [new Discord.MessageEmbed()
+            .setTitle("Le gagnant est "+member.username)
+        ]})
+    }
+})
 
 client.on("guildMemberAdd", member => {
 
