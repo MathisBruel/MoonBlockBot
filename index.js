@@ -1,6 +1,6 @@
 const Discord = require('discord.js')
 let config = require('./config.json')
-const client = new Discord.Client({ partials: ["MESSAGE", "CHANNEL", "REACTION", "USER", "GUILD_MEMBER"], fetchAllMembers: true, intents: [Discord.Intents.FLAGS.GUILDS, Discord.Intents.FLAGS.GUILD_MESSAGES, Discord.Intents.FLAGS.GUILD_MEMBERS, Discord.Intents.FLAGS.GUILD_INTEGRATIONS, Discord.Intents.FLAGS.GUILD_MESSAGE_REACTIONS] })
+const client = new Discord.Client({ partials: ["MESSAGE", "CHANNEL", "REACTION", "USER", "GUILD_MEMBER"], fetchAllMembers: true, intents: [Discord.Intents.FLAGS.GUILDS, Discord.Intents.FLAGS.GUILD_MESSAGES, Discord.Intents.FLAGS.GUILD_MEMBERS, Discord.Intents.FLAGS.GUILD_INTEGRATIONS, Discord.Intents.FLAGS.GUILD_MESSAGE_REACTIONS, Discord.Intents.FLAGS.GUILD_VOICE_STATES] })
 const ascii = require("ascii-table");
 let table = new ascii("╭⊱ Commandes ⊱╮");
 table.setHeading("Fichiers", "Catégorie", "Status");
@@ -16,11 +16,20 @@ const autorole = require("./files/autorole.json")
 const autoroleManager = require("./models/autoroleManager.js");
 const muteManager = require("./models/muteManager.js")
 const dropjson = require("./files/drop.json")
+const TempChannels = require("discord-temp-channels");
+const tempChannels = new TempChannels(client);
 
 client.on(`ready`, bot => {
     console.log("Bot ready")
     muteManager.init(bot)
 })
+
+tempChannels.registerChannel(config.tempvoc.chanId, {
+    childCategory: config.tempvoc.catId,
+    childAutoDeleteIfEmpty: true,
+    childMaxUsers: 99,
+    childFormat: (member, count) => `❰ ⚓ ❱ Salon de ${member.user.username}`
+});
 
 const captcha = new Captcha(client, {
     guildID: "953651101037637693",
@@ -69,9 +78,8 @@ client.on('messageCreate', async message => {
             ]
         })
         message.delete()
+        return
     }
-
-
 
     if (message.author.bot) return;
     const args = message.content.trim().split(/ +/g)
@@ -91,6 +99,10 @@ client.on('messageCreate', async message => {
     if (bool == true) return
     if (commandExecute.guildOnly || !message.guild || message.channel.type === "dm") return message.channel.send("Cette commande ne peut être utilisée que dans un serveur.");
     commandExecute.execute(message, args, client)
+
+
+
+
 });
 
 
